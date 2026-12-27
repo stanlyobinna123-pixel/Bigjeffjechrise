@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Big Jeff Tech Rise | Tech Services</title>
+<meta name="description" content="Big Jeff Tech Rise: web development, custom code, and hands-on tech support for people and small businesses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0f1a;
+    --card:rgba(255,255,255,.04);
+    --border:rgba(255,255,255,.09);
+    --text:#e8ecf5;
+    --muted:#9aa4b8;
+    --accent:#38bdf8;
+    --accent2:#818cf8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(56,189,248,.35)}
+
+  .blob{position:fixed;border-radius:50%;filter:blur(100px);opacity:.22;pointer-events:none;z-index:0}
+  .blob-1{width:520px;height:520px;background:#0ea5e9;top:-160px;right:-120px;animation:drift 14s ease-in-out infinite alternate}
+  .blob-2{width:420px;height:420px;background:#6366f1;bottom:-140px;left:-140px;animation:drift 18s ease-in-out infinite alternate-reverse}
+  @keyframes drift{from{transform:translateY(0)}to{transform:translateY(40px)}}
+
+  .container{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,15,26,.75);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-weight:800;font-size:1.05rem;letter-spacing:-.01em;text-decoration:none;color:var(--text)}
+  .brand span{color:var(--accent)}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+
+  .hero{padding:130px 0 100px;text-align:center}
+  .eyebrow{
+    display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:18px;
+  }
+  h1{
+    font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;
+    letter-spacing:-.02em;line-height:1.08;max-width:820px;margin:0 auto 22px;
+  }
+  .grad{
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p{color:var(--muted);font-size:clamp(1rem,2vw,1.2rem);max-width:600px;margin:0 auto 36px}
+  .btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:13px 30px;border-radius:999px;
+    font-weight:600;font-size:.98rem;text-decoration:none;transition:transform .2s,filter .2s;
+  }
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+  .btn-primary{background:linear-gradient(90deg,#0ea5e9,#6366f1);color:#fff}
+  .btn-ghost{border:1px solid var(--border);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent)}
+
+  section{padding:90px 0}
+  .section-eyebrow{
+    font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:12px;
+  }
+  h2{font-size:clamp(1.7rem,3.5vw,2.3rem);letter-spacing:-.02em;margin-bottom:14px}
+  .section-head{max-width:640px;margin-bottom:48px}
+  .section-head p{color:var(--muted)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:16px;
+    padding:26px;transition:transform .25s,border-color .25s;
+  }
+  .card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.5)}
+  .icon{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(56,189,248,.12);font-size:1.3rem;margin-bottom:16px;
+  }
+  .card h3{font-size:1.08rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.94rem}
+
+  .about-box{
+    background:var(--card);border:1px solid var(--border);border-radius:20px;
+    padding:44px;max-width:800px;
+  }
+  .about-box p{color:var(--muted);font-size:1.05rem}
+  .about-box p + p{margin-top:16px}
+  .about-box strong{color:var(--text)}
+
+  .contact{ text-align:center }
+  .contact .section-head{margin-left:auto;margin-right:auto}
+  .contact .btn-row{margin-top:8px}
+  .contact-note{color:var(--muted);font-size:.9rem;margin-top:22px}
+
+  footer{
+    border-top:1px solid var(--border);padding:28px 0;text-align:center;
+    color:var(--muted);font-size:.88rem;position:relative;z-index:1;
+  }
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media (max-width:640px){
+    .nav-links{display:none}
+    .hero{padding:90px 0 70px}
+    section{padding:64px 0}
+    .about-box{padding:28px}
+  }
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="#top">Big Jeff <span>Tech Rise</span></a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="container">
+    <span class="eyebrow">Code · Support · Everything Tech</span>
+    <h1>Big Jeff Tech Rise. <span class="grad">Tech that works for you.</span></h1>
+    <p>Web development, custom code, and hands-on tech help for people and small businesses. You bring the problem, I bring the fix.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="#contact">Get in touch</a>
+      <a class="btn btn-ghost" href="#services">See services</a>
+    </div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Services</span>
+      <h2>What I can do for you</h2>
+      <p>From building things from scratch to fixing what already exists.</p>
+    </div>
+    <div class="grid">
+      <div class="card reveal">
+        <div class="icon">💻</div>
+        <h3>Web Development</h3>
+        <p>Sites that look sharp and load fast, from a clean one-pager to a full business website.</p>
+      </div>
+      <div class="card reveal" style="transition-delay:.06s">
+        <div class="icon">⚙️</div>
+        <h3>Custom Code &amp; Automation</h3>
+        <p>Scripts, tools, and small apps that take repetitive work off your plate.</p>
+      </div>
+      <div class="card reveal" style="transition-delay:.12s">
+        <div class="icon">🛠️</div>
+        <h3>Tech Setup &amp; Support</h3>
+        <p>Devices, software, and networks: set up right the first time and kept running after.</p>
+      </div>
+      <div class="card reveal" style="transition-delay:.18s">
+        <div class="icon">🔧</div>
+        <h3>Troubleshooting &amp; Fixes</h3>
+        <p>Something broken or acting weird? I track it down and sort it out.</p>
+      </div>
+      <div class="card reveal" style="transition-delay:.24s">
+        <div class="icon">💡</div>
+        <h3>Consulting &amp; Advice</h3>
+        <p>Plain-English guidance on what tech you actually need, and what to skip.</p>
+      </div>
+      <div class="card reveal" style="transition-delay:.3s">
+        <div class="icon">❓</div>
+        <h3>Something Else?</h3>
+        <p>If it involves tech, ask. If I can't do it, I'll tell you straight.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-box reveal">
+      <span class="section-eyebrow">About</span>
+      <h2>The person behind the name</h2>
+      <p>I'm Jeff, the person behind Big Jeff Tech Rise. I write code, build websites, fix what's broken, and help people and small businesses get their tech actually working for them.</p>
+      <p><strong>No jargon, no upselling.</strong> You tell me the problem in your own words, and I tell you how I'd solve it and what it'll cost before any work starts.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">Contact</span>
+      <h2>Let's talk</h2>
+      <p>Tell me what you need. A short description of the problem is enough to get started.</p>
+    </div>
+    <!-- EDIT ME: replace YOUR-EMAIL-HERE and YOUR-PHONE-HERE with your real email and phone number -->
+    <div class="btn-row reveal">
+      <a class="btn btn-primary" href="mailto:YOUR-EMAIL-HERE">Email me</a>
+      <a class="btn btn-ghost" href="tel:YOUR-PHONE-HERE">Call or text</a>
+    </div>
+    <p class="contact-note reveal">I usually reply within a day.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">© <span id="year"></span> Big Jeff Tech Rise. All rights reserved.</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+
+</body>
+</html>
